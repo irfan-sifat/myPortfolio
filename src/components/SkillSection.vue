@@ -97,11 +97,11 @@ onMounted(() => {
         <div class="col-span-4 md:col-span-1 p-5">
             <div class="flex justify-between mb-1">
                 <span class="text-2xl font-bold text-gray-900 dark:text-white">Vue</span>
-                <span class="text-lg font-bold text-gray-900 dark:text-white">30<span
+                <span class="text-lg font-bold text-gray-900 dark:text-white">70<span
                         class="text-teal-700">%</span></span>
             </div>
             <div class="w-full bg-gray-700 rounded-full h-2.5 dark:bg-gray-700 shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 30%"></div>
+                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 70%"></div>
             </div>
         </div>
         <div class="col-span-4 md:col-span-1 p-5">

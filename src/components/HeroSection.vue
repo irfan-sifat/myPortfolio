@@ -1,7 +1,8 @@
 <script setup>
-    import patImage from "@/assets/images/pat-1.png";
-    import socialMediaIcon from '@/components/socialMedia.vue';
-    import myPhoto from '@/assets/images/myPhoto.png';
+import patImage from "@/assets/images/pat-1.png";
+import socialMediaIcon from '@/components/socialMedia.vue';
+import myPhoto from '@/assets/images/myPhoto.png';
+import myCV from '@/assets/cv/M IRFANUL KALAM CHOWDHURY.pdf';
 </script>
 
 <template>
@@ -17,12 +18,16 @@
                     experience
                     in web application developement, also I am good at
                     wordpress. I love to talk with you about our unique.</p>
-
+                <div class="text-gray-600 font-medium tracking-widest flex space-x-10">
+                    <p>msifat5@gmail.com</p>
+                    <p>+8801718339135</p>
+                </div>
                 <div class="mt-100 md:mt-0">
                     <socialMediaIcon />
                 </div>
 
-                <button type="button" class="md:m-5 md:ms-15 text-gray-800 font-bold tracking-widest uppercase shadow-2xl shadow-teal-700/50 
+                <a :href="myCV" target="_blank">
+                    <button type="button" class="md:m-5 md:ms-15 text-gray-800 font-bold tracking-widest uppercase shadow-2xl shadow-teal-700/50 
                  hover:bg-teal-700 hover:text-white 
                  hover:cursor-pointer
                  transition-colors duration-800 
@@ -32,16 +37,16 @@
                  dark:border-blue-500 dark:text-blue-500 
                  dark:hover:text-white dark:hover:bg-blue-500 
                  dark:focus:ring-blue-800">
-                    Download CV
-                </button>
+                        Download CV
+                    </button>
+                </a>
             </div>
             <div class="col-span-5 md:col-span-3 mt-8">
                 <div class="relative -mt-120 md:-mt-0">
                     <center>
                         <div
                             class="relative bg-teal-600 w-80 md:w-120 h-80 md:h-120 rounded-full justify-center flex z-1">
-                            <img :src="myPhoto"
-                                alt="Your Image" class="absolute w-110 h-auto -mt-30 rounded-full">
+                            <img :src="myPhoto" alt="Your Image" class="absolute w-110 h-auto -mt-30 rounded-full">
                         </div>
                     </center>
                     <div class="w-50 absolute -top-3 md:top-0 right-1 md:right-20 z-0">
@@ -56,7 +61,7 @@
                     </div>
                     <div
                         class="w-40 md:w-60 absolute top-60 md:top-100 left-50 md:left-120 z-2 bg-white border-2 rounded-full py-2 flex justify-center items-center shadow-2xl shadow-teal-700/50">
-                        <h1 class="me-5"><span class="text-sm md:text-4xl text-black font-bold">8</span> <span
+                        <h1 class="me-5"><span class="text-sm md:text-4xl text-black font-bold">10</span> <span
                                 class="text-sm md:text-5xl text-teal-700 font-bold">+</span></h1>
                         <p class="uppercase text-xs md:text-sm font-bold tracking-widest">completed <br><span
                                 class="text-teal-700">projets</span></p>

@@ -8,18 +8,36 @@ var projectList = ref();
 onMounted(() => {
     projectList.value = [
         {
-            tech: 'Web Application',
-            name: 'PNL Sales CRM',
+            tech: 'Website',
+            name: 'Holistic Healing 4 Life',
             img: pnlImage,
             desc: 'Something here',
-            client: 'PNL Holdings Limited'
+            client: 'Holistic Healing 4 Life',
+            url: 'https://holistichealing4life.com/'
         },
         {
             tech: 'Web Application',
-            name: 'REL Sales CRM',
+            name: 'Pedrollo CRM - Sales',
             img: pnlImage,
             desc: 'Something here',
-            client: 'REL Motors Limited'
+            client: 'Pedrollo nK Limited',
+            url: 'http://103.4.66.109:9999/',
+        },
+        {
+            tech: 'Web Application',
+            name: 'PNL CRM - Sales',
+            img: pnlImage,
+            desc: 'Something here',
+            client: 'PNL Holdings Limited',
+            url: 'http://103.4.66.109:9900/',
+        },
+        {
+            tech: 'Web Application',
+            name: 'REL Motors CRM - Sales & Inventory',
+            img: pnlImage,
+            desc: 'Something here',
+            client: 'REL Motors Limited',
+            url: 'https://crm.subaru-world.com/',
         },
         {
             tech: 'Web Application',
@@ -33,14 +51,47 @@ onMounted(() => {
             name: 'Learning Management System',
             img: pnlImage,
             desc: 'Something here',
-            client: "Speaker's Council"
+            client: "Speaker's Council",
+            url: 'https://lims.azneo.com.bd/'
         },
         {
             tech: 'Web Application',
-            name: 'Document Management & Approval System',
+            name: 'DMAS',
             img: pnlImage,
-            desc: 'Something here',
+            desc: 'A document management and approval system',
             client: "Azneo Limited"
+        },
+        {
+            tech: 'Website',
+            name: 'Azneo Limited',
+            img: staticWebsite,
+            desc: 'Something here',
+            client: 'Azneo Limited',
+            url: 'https://azneo.irfansifat.xyz/'
+        },
+        {
+            tech: 'Website',
+            name: 'Hill Plantation Limited',
+            img: staticWebsite,
+            desc: 'Something here',
+            client: 'Hill Plantation Limited',
+            url: 'https://hpl.irfansifat.xyz/'
+        },
+        {
+            tech: 'Web Application',
+            name: 'TODO App',
+            img: staticWebsite,
+            desc: 'Something here',
+            client: 'Myself',
+            url: 'https://todoapp.irfansifat.xyz'
+        },
+        {
+            tech: 'Website',
+            name: 'Subaru Bangladesh',
+            img: staticWebsite,
+            desc: 'Something here',
+            client: 'REL Motors Limited',
+            url: 'http://subaru-bd.com/'
         },
     ];
 });
@@ -53,41 +104,48 @@ onMounted(() => {
         <p class="font-semibold mt-5 tracking-widest"><span class="text-teal-700">My</span> <span
                 class="pacifico">Cases</span></p>
     </center>
-    <div class="flex justify-between text-gray-800 font-bold text-sm md:text-lg mx-1 md:mx-80 mt-15 mb-15 w-fill">
+    <!-- <div class="flex justify-between text-gray-800 font-bold text-sm md:text-lg mx-1 md:mx-80 mt-15 mb-15 w-fill">
         <p class="hover:cursor-pointer hover-animate-border">All</p>
         <p class="hover:cursor-pointer hover-animate-border">Web Application</p>
+        <p class="hover:cursor-pointer hover-animate-border">Website</p>
         <p class="hover:cursor-pointer hover-animate-border">WordPress</p>
         <p class="hover:cursor-pointer hover-animate-border">Canva</p>
         <p class="hover:cursor-pointer hover-animate-border">Figma</p>
-    </div>
+    </div> -->
 
-    <div class="m-5 md:m-20 grid grid-cols-3">
-        <div class="grid place-items-center col-span-3">
+    <div class="m-5 md:m-20 grid grid-cols-3 gap-10">
+        <!-- <div class="grid place-items-center col-span-3">
             <h1
                 class="text-5xl md:text-8xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-teal-700 leading-50">
                 Developing
             </h1>
-        </div>
-        <div class="col-span-3 md:col-span-1 webapplication hidden" v-for="project in projectList">
-            <div
-                class="max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        </div> -->
+        <div class="col-span-3 md:col-span-1 webapplication bg-white shadow-lg" v-for="project in projectList">
+            <div class="">
                 <!-- <a href="#"> -->
-                <img class="rounded-3xl p-5 transition-transform duration-300 hover:scale-110" :src="project.img"
-                    alt="" />
+                <!-- <img class="rounded-3xl p-5 transition-transform duration-300 hover:scale-110" :src="project.img"
+                    alt="" /> -->
                 <!-- </a> -->
-                <p class="px-5 text-teal-700 font-black uppercase text-sm tracking-widest montserrat">{{ project.tech }}
+                <p class="px-5 text-teal-800 font-bold uppercase text-sm tracking-widest montserrat bg-teal-100">{{
+                    project.tech }}
                 </p>
                 <div class="px-5 py-3">
                     <a href="#">
-                        <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 ">{{ project.name
-                        }}</h5>
+                        <h5 class="mb-2 text-xl font-semibold tracking-wide text-gray-700 whitespace-nowrap">{{
+                            project.name
+                            }}</h5>
                     </a>
-                    <p class="mb-3 mt-3 font-normal text-gray-700 dark:text-gray-400 text-justify">{{ project.desc }}
+                    <p class="hidden mb-3 mt-3 font-normal text-gray-700 dark:text-gray-400 text-justify">{{
+                        project.desc }}
                     </p>
+                    <p class="text-gray-700 font-semibold text-sm tracking-widest montserrat"><span
+                            class="font-bold">Client:</span> {{
+                                project.client }}
+                    </p>
+                    <br>
+                    <a v-if="project.url" :href="project.url" target="_blank" class="text-teal-700 hover:underline">Click Here To View</a>
                 </div>
-                <p class="px-5 text-indigo-700 font-black uppercase text-sm tracking-widest montserrat">Client: {{
-                    project.client }}
-                </p>
+
             </div>
         </div>
     </div>

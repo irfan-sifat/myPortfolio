@@ -1,8 +1,47 @@
 <script setup>
+import {ref, onMounted} from 'vue'
 import staticWebsite from '@/assets/images/staticWebsite.png'
 import webApplication from '@/assets/images/webApplication.png'
 import wordPress from '@/assets/images/wordpress.png'
 import patImage2 from "@/assets/images/pat-2.png";
+
+var serviceList = ref();
+
+onMounted(() => {
+    serviceList.value = [
+        {
+            name: 'Website Development',
+            img: staticWebsite,
+            desc: 'Something here'
+        },
+        {
+            name: 'Full-Stack Web Application',
+            img: webApplication,
+            desc: 'Something here'
+        },
+        {
+            name: 'WordPress Site',
+            img: wordPress,
+            desc: 'Something here'
+        },
+        {
+            name: 'Draw.io',
+            img: wordPress,
+            desc: 'Something here'
+        },
+        {
+            name: 'Figma Design',
+            img: wordPress,
+            desc: 'Something here'
+        },
+        {
+            name: 'Canva Tool',
+            img: wordPress,
+            desc: 'Something here'
+        },
+    ];
+});
+
 
 </script>
 <template>
@@ -38,120 +77,23 @@ import patImage2 from "@/assets/images/pat-2.png";
             </ol>
 
         </div>
-        <div class="grid grid-cols-3 mt-5 md:ms-5 gap-4 w-full ms-0 mx-2">
-            <div class="col-span-3 md:col-span-1">
-                <div
-                    class="relative max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-                    <a href="#">
-                        <img class="rounded-t-lg" :src="staticWebsite" alt="" />
-                    </a>
-                    <div class="p-5">
-                        <a href="#">
-                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Website
-                                Development</h5>
-                        </a>
-                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">Here are the biggest
-                            enterprise
-                            technology acquisitions of 2021 so far, in reverse chronological order.</p>
-                    </div>
-                    <!-- <div class="w-20 absolute bottom-1 right-1">
-                    <img :src="patImage2" alt="">
-                </div> -->
-                </div>
+        <div class="grid grid-cols-3 my-5 gap-4 mx-5 justify-center">
+           <div v-for="value in serviceList" class="col-span-3 md:col-span-1">
+               <div
+                   class="relative max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+                   <!-- <a href="#">
+                       <img class="rounded-t-lg" :src="value.img" alt="" />
+                   </a> -->
+                   <div class="p-5">
+                       <a href="#">
+                           <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white">{{ value.name }}</h5>
+                       </a>
+                       <p class="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">{{ value.desc }}</p>
+                   </div>
+               </div>
+           </div>
 
-            </div>
-            <div class="col-span-3 md:col-span-1">
-                <div
-                    class="max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-                    <a href="#">
-                        <img class="rounded-t-lg" :src="webApplication" alt="" />
-                    </a>
-                    <div class="p-5">
-                        <a href="#">
-                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Full-Stack
-                                Web
-                                Application</h5>
-                        </a>
-                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">Here are the biggest
-                            enterprise
-                            technology acquisitions of 2021 so far, in reverse chronological order.</p>
-
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-span-3 md:col-span-1">
-                <div
-                    class="max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-                    <a href="#">
-                        <img class="rounded-t-lg" :src="wordPress" alt="" />
-                    </a>
-                    <div class="p-5">
-                        <a href="#">
-                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">WordPress
-                                Site
-                            </h5>
-                        </a>
-                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">Here are the biggest
-                            enterprise
-                            technology acquisitions of 2021 so far, in reverse chronological order.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-span-3 md:col-span-1">
-                <div
-                    class="max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-                    <a href="#">
-                        <img class="rounded-t-lg" :src="wordPress" alt="" />
-                    </a>
-                    <div class="p-5">
-                        <a href="#">
-                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Draw.io
-                            </h5>
-                        </a>
-                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">Here are the biggest
-                            enterprise
-                            technology acquisitions of 2021 so far, in reverse chronological order.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-span-3 md:col-span-1">
-                <div
-                    class="max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-                    <a href="#">
-                        <img class="rounded-t-lg" :src="wordPress" alt="" />
-                    </a>
-                    <div class="p-5">
-                        <a href="#">
-                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Figma
-                                Design
-                            </h5>
-                        </a>
-                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">Here are the biggest
-                            enterprise
-                            technology acquisitions of 2021 so far, in reverse chronological order.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-span-3 md:col-span-1">
-                <div
-                    class="max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-                    <a href="#">
-                        <img class="rounded-t-lg" :src="wordPress" alt="" />
-                    </a>
-                    <div class="p-5">
-                        <a href="#">
-                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Canva Tool
-                            </h5>
-                        </a>
-                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">Here are the biggest
-                            enterprise
-                            technology acquisitions of 2021 so far, in reverse chronological order.</p>
-                    </div>
-                </div>
-            </div>
+            
         </div>
     </div>
 </template>

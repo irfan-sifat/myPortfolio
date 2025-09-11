@@ -3,6 +3,7 @@ import heroSection from '@/components/HeroSection.vue'
 import serviceSection from '@/components/ServiceSection.vue'
 import skillSection from '@/components/SkillSection.vue'
 import portfolioSection from '@/components/portfolioSection.vue';
+import Footer from '@/components/footer.vue';
 </script>
 
 <style>
@@ -15,5 +16,6 @@ body {
   <heroSection />
   <serviceSection />
   <skillSection />
-  <portfolioSection></portfolioSection>
+  <portfolioSection />
+  <Footer />
 </template>
