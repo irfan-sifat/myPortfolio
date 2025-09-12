@@ -12,32 +12,32 @@ onMounted(() => {
         {
             name: 'Website Development',
             img: staticWebsite,
-            desc: 'Something here'
+            desc: 'Any type of static website development'
         },
         {
             name: 'Full-Stack Web Application',
             img: webApplication,
-            desc: 'Something here'
+            desc: 'Customized web application with database'
         },
         {
             name: 'WordPress Site',
             img: wordPress,
-            desc: 'Something here'
+            desc: 'WordPress site development and customization'
         },
         {
             name: 'Draw.io',
             img: wordPress,
-            desc: 'Something here'
+            desc: 'ERD and flowchart creation using Draw.io'
         },
         {
             name: 'Figma Design',
             img: wordPress,
-            desc: 'Something here'
+            desc: 'Basic UI/UX design & prototyping using Figma'
         },
         {
             name: 'Canva Tool',
             img: wordPress,
-            desc: 'Something here'
+            desc: 'Graphic design & social media post using Canva'
         },
     ];
 });
@@ -77,18 +77,18 @@ onMounted(() => {
             </ol>
 
         </div>
-        <div class="grid grid-cols-3 my-5 gap-4 mx-5 justify-center">
+        <div class="grid grid-cols-3 my-5 gap-4 mx-5 ">
            <div v-for="value in serviceList" class="col-span-3 md:col-span-1">
                <div
-                   class="relative max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+                   class="relative max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm">
                    <!-- <a href="#">
                        <img class="rounded-t-lg" :src="value.img" alt="" />
                    </a> -->
                    <div class="p-5">
                        <a href="#">
-                           <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white">{{ value.name }}</h5>
+                           <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900">{{ value.name }}</h5>
                        </a>
-                       <p class="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">{{ value.desc }}</p>
+                       <p class="mb-3 font-normal text-gray-700 text-justify">{{ value.desc }}</p>
                    </div>
                </div>
            </div>

@@ -1,5 +1,5 @@
 <template>
-    <div class="flex gap-4 m-10">
+    <div class="flex gap-4 my-5 justify-center">
         <!-- Github -->
         <a href="https://github.com/irfan-sifat" target="_blank">
             <span
