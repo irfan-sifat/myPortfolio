@@ -37,7 +37,7 @@ d.text((116, 160), 'Tech Lead · Agentic AI', font=f('', 22), fill=(212, 212, 21
 d.text((70, 230), 'Irfan Sifat', font=f('-Bold', 84), fill=(255, 255, 255))
 d.text((72, 340), 'I lead teams that ship,', font=f('-Bold', 40), fill=ACCENT)
 d.text((72, 392), 'with AI in the loop.', font=f('-Bold', 40), fill=ACCENT2)
-d.text((72, 480), 'Next.js · NestJS · React · PostgreSQL · AWS', font=f('', 24), fill=(161, 161, 170))
+d.text((72, 480), 'Agentic AI · Full-Stack · Cloud · Leadership', font=f('', 24), fill=(161, 161, 170))
 d.text((72, 540), 'irfansifat.xyz', font=f('-Bold', 24), fill=(255, 255, 255))
 
 img.save('public/og-image.jpg', quality=88, optimize=True, progressive=True)
