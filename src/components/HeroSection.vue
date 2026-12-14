@@ -61,7 +61,7 @@ const stats = [
         />
         <div class="card absolute -bottom-6 -left-6 px-5 py-3 hover:translate-y-0">
           <p class="text-xs text-subtle">Building with</p>
-          <p class="font-display font-semibold text-fg">Agentic AI · Next.js · NestJS · AWS</p>
+          <p class="font-display font-semibold text-fg">Agentic AI · Full-Stack · Cloud</p>
         </div>
       </div>
     </div>
