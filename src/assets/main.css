@@ -1,58 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import "tailwindcss";
-/* @import "flowbite"; */
 
-@import url("https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
-
-.pacifico {
-    font-family: "Pacifico", "system-ui";
+/* Theme: dark by default, `html.light` switches. Components use these tokens, never raw zinc/white. */
+:root {
+  --bg: #09090b;          /* page */
+  --surface: #18181b;     /* raised panels */
+  --fg: #ffffff;          /* headings, strong text; also used at low opacity for borders/tints */
+  --body: #d4d4d8;        /* body text */
+  --muted: #a1a1aa;       /* secondary text */
+  --subtle: #71717a;      /* captions, meta */
+  --accent: #2dd4bf;
+  --accent-2: #818cf8;
+  --on-accent: #09090b;   /* text on accent backgrounds */
+  color-scheme: dark;
+}
+html.light {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --fg: #09090b;
+  --body: #3f3f46;
+  --muted: #52525b;
+  --subtle: #71717a;
+  --accent: #0d9488;
+  --accent-2: #4f46e5;
+  --on-accent: #ffffff;
+  color-scheme: light;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-.montserrat{
-    font-family: "Montserrat", system-ui;
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
 }
 
-@keyframes slideOpen {
-    0% {
-        transform: scaleX(0);
-        transform-origin: left;
-    }
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-bg text-body font-sans antialiased;
+  overflow-x: hidden;
+  transition: background-color .3s ease, color .3s ease;
+}
+::selection { @apply bg-accent/30 text-fg; }
 
-    100% {
-        transform: scaleX(1);
-        transform-origin: left;
-    }
+/* Faint grid backdrop */
+.bg-grid {
+  --line: color-mix(in srgb, var(--fg) 5%, transparent);
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
 }
 
-.animate-slide-open {
-    animation: slideOpen 1s ease-in-out forwards;
+.text-gradient {
+  @apply bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent;
 }
 
-@keyframes borderAnimation {
-    0% {
-        width: 0;
-    }
-    100% {
-        width: 100%;
-    }
+.card {
+  @apply rounded-2xl border border-fg/10 bg-fg/[0.03] backdrop-blur-sm transition duration-300;
 }
+html.light .card { @apply bg-surface shadow-sm; }
+.card:hover { @apply border-accent/40 -translate-y-1; }
 
-.hover-animate-border {
-    position: relative;
-    cursor: pointer;
-}
+/* Scroll reveal (see v-reveal in main.js) */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
 
-.hover-animate-border::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background-color: theme('colors.teal.700'); /* Use Tailwind color */
-    transition: width 0.5s ease-in-out;
-}
-
-.hover-animate-border:hover::after {
-    width: 100%;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }

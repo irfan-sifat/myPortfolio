@@ -1,76 +1,69 @@
 <script setup>
-import patImage from "@/assets/images/pat-1.png";
-import socialMediaIcon from '@/components/socialMedia.vue';
-import myPhoto from '@/assets/images/myPhoto.png';
-import myCV from '@/assets/cv/M IRFANUL KALAM CHOWDHURY.pdf';
+import SocialMedia from '@/components/socialMedia.vue'
+import { profile, projects } from '@/data/portfolio'
+
+const stats = [
+  { value: `${projects.length}+`, label: 'Projects shipped' },
+  { value: `${new Set(projects.map((p) => p.client)).size}+`, label: 'Clients served' },
+]
 </script>
 
 <template>
-    <div class="min-h-screen bg-gray-50 py-10">
-        <div class="grid grid-cols-5 items-center">
-            <div class="col-span-5 md:col-span-2 text-center md:text-left mt-10 md:mt-15 mx-10">
-                <h1 class="uppercase font-sans font-bold mb-8">Hello, <span class="text-teal-700">My name is</span></h1>
-                <h1 class="text-2xl md:text-4xl mb-8">M <span class="text-teal-700">Irfanul Kalam</span>
-                    Chowdhury</h1>
-                <h1 class="font-medium mb-8">I AM A <span class="decoration-sky-500 decoration-wavy">Web
-                        Developer</span></h1>
-                <p class="text-gray-600 font-medium tracking-widest mb-8 text-justify">From Bangladesh. I have rich
-                    experience
-                    in web application developement, also I am good at
-                    wordpress. I love to talk with you about our unique.</p>
-                <div class="text-gray-600 font-medium tracking-widest flex space-x-10">
-                    <p>msifat5@gmail.com</p>
-                    <p>+8801718339135</p>
-                </div>
-                <div class="mt-100 md:mt-0">
-                    <socialMediaIcon />
-                </div>
+  <section id="top" class="relative isolate overflow-hidden pt-32 pb-24 sm:pt-40">
+    <div class="bg-grid absolute inset-0 -z-10"></div>
+    <div class="absolute -top-40 left-1/2 -z-10 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]"></div>
 
-                <a :href="myCV" target="_blank">
-                    <button type="button" class="md:m-5 md:ms-15 text-gray-800 font-bold tracking-widest uppercase shadow-2xl shadow-teal-700/50 
-                 hover:bg-teal-700 hover:text-white 
-                 hover:cursor-pointer
-                 transition-colors duration-800 
-                 border-2 border-teal-700 
-                 focus:ring-4 focus:outline-none rounded-full text-lg px-5 py-2.5 
-                 text-center me-2 mb-2 
-                 dark:border-blue-500 dark:text-blue-500 
-                 dark:hover:text-white dark:hover:bg-blue-500 
-                 dark:focus:ring-blue-800">
-                        Download CV
-                    </button>
-                </a>
-            </div>
-            <div class="col-span-5 md:col-span-3 mt-8">
-                <div class="relative -mt-120 md:-mt-0">
-                    <center>
-                        <div
-                            class="relative bg-teal-600 w-80 md:w-120 h-80 md:h-120 rounded-full justify-center flex z-1">
-                            <img :src="myPhoto" alt="Your Image" class="absolute w-110 h-auto -mt-30 rounded-full">
-                        </div>
-                    </center>
-                    <div class="w-50 absolute -top-3 md:top-0 right-1 md:right-20 z-0">
-                        <img :src="patImage" alt="">
-                    </div>
-                    <div
-                        class="w-40 md:w-60 absolute top-50 md:top-90 left-2 md:left-10 z-2 bg-white border-2 rounded-full py-2 flex justify-center items-center shadow-2xl shadow-teal-700/50">
-                        <h1 class="me-5"><span class="text-sm md:text-4xl text-black font-bold">5</span> <span
-                                class="text-sm md:text-5xl text-teal-700 font-bold">+</span></h1>
-                        <p class="uppercase text-xs md:text-sm font-bold tracking-widest">Years of <br><span
-                                class="text-teal-700">experience</span></p>
-                    </div>
-                    <div
-                        class="w-40 md:w-60 absolute top-60 md:top-100 left-50 md:left-120 z-2 bg-white border-2 rounded-full py-2 flex justify-center items-center shadow-2xl shadow-teal-700/50">
-                        <h1 class="me-5"><span class="text-sm md:text-4xl text-black font-bold">10</span> <span
-                                class="text-sm md:text-5xl text-teal-700 font-bold">+</span></h1>
-                        <p class="uppercase text-xs md:text-sm font-bold tracking-widest">completed <br><span
-                                class="text-teal-700">projets</span></p>
-                    </div>
-                    <div class="w-50 absolute top-30 md:top-80 right-50 md:right-120 z-0">
-                        <img :src="patImage" alt="">
-                    </div>
-                </div>
-            </div>
+    <div class="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <p v-reveal class="mb-6 inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-1.5 text-sm text-body">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+          </span>
+          {{ profile.role }} · {{ profile.company }}
+        </p>
+
+        <h1 v-reveal="100" class="font-display text-4xl font-bold leading-[1.1] text-fg sm:text-6xl">
+          Hi, I'm {{ profile.short }}.<br />
+          <span class="text-gradient">I lead teams that ship, with AI in the loop.</span>
+        </h1>
+
+        <p v-reveal="200" class="mt-6 max-w-xl text-lg text-muted">
+          {{ profile.intro }}
+        </p>
+
+        <div v-reveal="300" class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#work" class="rounded-full bg-accent px-6 py-3 font-semibold text-on-accent shadow-lg shadow-accent/20 transition hover:shadow-accent/40 hover:brightness-110">
+            View my work
+          </a>
+          <a :href="profile.cv" target="_blank" class="rounded-full border border-fg/15 px-6 py-3 font-semibold text-fg transition hover:border-fg/40">
+            Download CV
+          </a>
         </div>
+
+        <div v-reveal="400" class="mt-12 flex flex-wrap items-center gap-8">
+          <SocialMedia />
+          <div class="flex gap-8">
+            <div v-for="s in stats" :key="s.label">
+              <p class="font-display text-2xl font-bold text-fg">{{ s.value }}</p>
+              <p class="text-xs uppercase tracking-wider text-subtle">{{ s.label }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div v-reveal="200" class="relative mx-auto w-full max-w-sm">
+        <div class="absolute inset-x-6 top-10 bottom-6 rounded-full bg-gradient-to-br from-accent/35 to-accent-2/35 blur-3xl"></div>
+        <img
+          :src="profile.photo"
+          :alt="profile.name"
+          class="relative w-full brightness-105 contrast-110 saturate-[1.1] drop-shadow-[0_0_24px_rgb(45_212_191/0.35)] [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
+        />
+        <div class="card absolute -bottom-6 -left-6 px-5 py-3 hover:translate-y-0">
+          <p class="text-xs text-subtle">Building with</p>
+          <p class="font-display font-semibold text-fg">Agentic AI · Next.js · NestJS · AWS</p>
+        </div>
+      </div>
     </div>
+  </section>
 </template>
