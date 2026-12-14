@@ -1,16 +1,12 @@
-<script setup></script>
+<script setup>
+import { profile } from '@/data/portfolio'
+</script>
+
 <template>
-    <div class="w-full bg-teal-600 p-5">
-        <div class="flex flex-col md:flex-row justify-between space-y-5 md:space-y-0">
-            <div class="text-white flex space-x-10">
-                <p>Email: msifat5@gmail.com</p>
-                <p>Phone: +8801718339135</p>
-            </div>
-            <div>
-                <p class="text-white text-center">
-                    © {{ new Date().getFullYear() }} Irfan Sifat. All rights reserved.
-                </p>
-            </div>
-        </div>
+  <footer class="border-t border-fg/5">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-subtle sm:flex-row">
+      <p>© {{ new Date().getFullYear() }} {{ profile.short }}. All rights reserved.</p>
+      <a href="#top" class="transition hover:text-fg">Back to top ↑</a>
     </div>
+  </footer>
 </template>

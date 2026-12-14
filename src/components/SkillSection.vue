@@ -1,160 +1,35 @@
 <script setup>
-import { onMounted } from 'vue'
-
-onMounted(() => {
-    const skillSection = document.querySelector(".skillSection");
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const eachSkill = document.querySelectorAll(".eachSkill");
-                eachSkill.forEach(e => {
-                    e.classList.add("animate-slide-open");
-                });
-            }
-        });
-    }, { threshold: 0.8 });
-
-    observer.observe(skillSection);
-})
+import SectionHeading from '@/components/SectionHeading.vue'
+import { skillGroups } from '@/data/portfolio'
 </script>
 
-<style>
-@import url("https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
-
-.pacifico {
-    font-family: "Pacifico", "system-ui";
-}
-</style>
-
 <template>
-    <center>
-        <h1 class="mt-25 text-2xl md:text-5xl font-semibold tracking-widest uppercase">Stack Skill</h1>
-        <p class="font-semibold mt-5 tracking-widest"><span class="text-teal-700">My</span> <span class="pacifico">Talent</span></p>
-    </center>
+  <section id="skills" class="border-y border-fg/5 bg-fg/[0.015] py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <SectionHeading eyebrow="Toolbox" title="Skills & stack" />
 
-
-    <div class="grid grid-cols-1 md:grid-cols-4 skillSection">
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">PHP</span>
-                <span class="text-lg font-bold text-gray-900 ">90<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 90%"></div>
-            </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div v-for="(g, i) in skillGroups" :key="g.title" v-reveal="i * 100" :class="['card p-7 hover:translate-y-0', g.wide && 'md:col-span-2']">
+          <h3 class="mb-6 font-display text-sm font-semibold uppercase tracking-widest text-subtle">{{ g.title }}</h3>
+          <template v-if="g.tags">
+            <p class="mb-5 text-sm text-muted">{{ g.note }}</p>
+            <ul class="flex flex-wrap gap-2">
+              <li v-for="t in g.tags" :key="t" class="rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent">{{ t }}</li>
+            </ul>
+          </template>
+          <ul v-else :class="g.wide ? 'grid gap-x-10 gap-y-5 md:grid-cols-2' : 'space-y-5'">
+            <li v-for="s in g.items" :key="s.name">
+              <div class="mb-2 flex justify-between text-sm">
+                <span class="font-medium text-fg">{{ s.name }}</span>
+                <span class="text-subtle">{{ s.level }}%</span>
+              </div>
+              <div class="h-1.5 overflow-hidden rounded-full bg-fg/10">
+                <div class="h-full rounded-full bg-gradient-to-r from-accent to-accent-2" :style="{ width: s.level + '%' }"></div>
+              </div>
+            </li>
+          </ul>
         </div>
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">JavaScript</span>
-                <span class="text-lg font-bold text-gray-900 ">85<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 85%"></div>
-            </div>
-        </div>
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">HTML</span>
-                <span class="text-lg font-bold text-gray-900 ">85<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 85%"></div>
-            </div>
-        </div>
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">Raw CSS</span>
-                <span class="text-lg font-bold text-gray-900 ">90<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 90%"></div>
-            </div>
-        </div>
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">Laravel</span>
-                <span class="text-lg font-bold text-gray-900 ">85<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 85%"></div>
-            </div>
-        </div>
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">Codeigniter</span>
-                <span class="text-lg font-bold text-gray-900 ">85<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 85%"></div>
-            </div>
-        </div>
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">Vue</span>
-                <span class="text-lg font-bold text-gray-900 ">70<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 70%"></div>
-            </div>
-        </div>
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">MySQL</span>
-                <span class="text-lg font-bold text-gray-900 ">90<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 90%"></div>
-            </div>
-        </div>
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">WordPress</span>
-                <span class="text-lg font-bold text-gray-900 ">80<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 80%"></div>
-            </div>
-        </div>
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">Bootstrap & Tailwind</span>
-                <span class="text-lg font-bold text-gray-900 ">85<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 85%"></div>
-            </div>
-        </div>
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">Figma</span>
-                <span class="text-lg font-bold text-gray-900 ">60<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 60%"></div>
-            </div>
-        </div>
-        <div class="col-span-4 md:col-span-1 p-5">
-            <div class="flex justify-between mb-1">
-                <span class="text-2xl font-bold text-gray-900 ">Canva Tool</span>
-                <span class="text-lg font-bold text-gray-900 ">80<span
-                        class="text-teal-700">%</span></span>
-            </div>
-            <div class="w-full bg-gray-700 rounded-full h-2.5  shadow-2xl">
-                <div class="bg-teal-600 h-2.5 rounded-full eachSkill" style="width: 80%"></div>
-            </div>
-        </div>
+      </div>
     </div>
-
-    <h1 class="text-9xl text-center opacity-10 -mt-20 pacifico tracking-widest">Skills</h1>
+  </section>
 </template>
