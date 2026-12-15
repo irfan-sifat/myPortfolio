@@ -1,35 +1,38 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import "tailwindcss";
 
-/* Theme: dark by default, `html.light` switches. Components use these tokens, never raw zinc/white. */
+/*
+  Theme tokens. Dark (slate "developer tool") is the default; `html.light` overrides.
+  Components use only these tokens, never raw palette colors. See design-system/MASTER.md.
+*/
 :root {
-  --bg: #09090b;          /* page */
-  --surface: #18181b;     /* raised panels */
-  --fg: #ffffff;          /* headings, strong text; also used at low opacity for borders/tints */
-  --body: #d4d4d8;        /* body text */
-  --muted: #a1a1aa;       /* secondary text */
-  --subtle: #71717a;      /* captions, meta */
-  --accent: #2dd4bf;
-  --accent-2: #818cf8;
-  --on-accent: #09090b;   /* text on accent backgrounds */
+  --bg: #0b1120;          /* page (deep slate, not pure black) */
+  --surface: #111a2e;     /* tiles / cards */
+  --fg: #f8fafc;          /* headings, strong text; low-opacity borders & tints */
+  --body: #cbd5e1;        /* body text */
+  --muted: #94a3b8;       /* secondary text */
+  --subtle: #8391a7;      /* captions, meta (≥4.5:1 on bg) */
+  --accent: #22c55e;      /* "run green" */
+  --accent-2: #38bdf8;    /* sky */
+  --on-accent: #052e16;   /* text on accent */
   color-scheme: dark;
 }
 html.light {
-  --bg: #fafafa;
+  --bg: #f1f5f9;
   --surface: #ffffff;
-  --fg: #09090b;
-  --body: #3f3f46;
-  --muted: #52525b;
-  --subtle: #71717a;
-  --accent: #0d9488;
-  --accent-2: #4f46e5;
+  --fg: #0f172a;
+  --body: #334155;
+  --muted: #475569;
+  --subtle: #56657a;
+  --accent: #15803d;      /* green-700: 5:1 on white */
+  --accent-2: #0369a1;
   --on-accent: #ffffff;
   color-scheme: light;
 }
 
 @theme inline {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-fg: var(--fg);
@@ -39,15 +42,20 @@ html.light {
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-on-accent: var(--on-accent);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; overflow-x: clip; }
 body {
   @apply bg-bg text-body font-sans antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color .3s ease, color .3s ease;
 }
 ::selection { @apply bg-accent/30 text-fg; }
+
+/* Accessible focus everywhere (keyboard only) */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+a, button { cursor: pointer; }
 
 /* Faint grid backdrop */
 .bg-grid {
@@ -55,25 +63,70 @@ body {
   background-image:
     linear-gradient(to right, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at top, black 25%, transparent 70%);
 }
 
 .text-gradient {
   @apply bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent;
 }
 
-.card {
-  @apply rounded-2xl border border-fg/10 bg-fg/[0.03] backdrop-blur-sm transition duration-300;
+/* Bento tile */
+.tile {
+  @apply relative overflow-hidden rounded-3xl border border-fg/10;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  transition: border-color .25s ease, transform .25s var(--ease-out-expo), box-shadow .25s ease;
 }
-html.light .card { @apply bg-surface shadow-sm; }
-.card:hover { @apply border-accent/40 -translate-y-1; }
+html.light .tile { background: color-mix(in srgb, var(--surface) 75%, transparent); @apply shadow-[0_1px_2px_rgb(15_23_42/0.06)]; }
+.tile-hover:hover { @apply border-accent/40 -translate-y-0.5 shadow-[0_12px_32px_-12px_rgb(34_197_94/0.25)]; }
+
+/* Mono label, e.g. section eyebrows */
+@utility label { @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent; }
+
+/* Buttons (min 44px tall) */
+@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition duration-200 active:scale-[0.97]; }
+@utility btn-primary { @apply btn bg-accent text-on-accent hover:brightness-110; }
+@utility btn-ghost { @apply btn border border-fg/15 text-fg hover:border-fg/40 hover:bg-fg/5; }
 
 /* Scroll reveal (see v-reveal in main.js) */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.is-visible { opacity: 1; transform: none; }
+.js-reveal .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease-out-expo), transform .6s var(--ease-out-expo); }
+.js-reveal .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Staggered children (v-reveal.stagger) */
+.js-reveal .reveal.stagger { opacity: 1; transform: none; }
+.js-reveal .stagger > * { opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease-out-expo), transform .5s var(--ease-out-expo); transition-delay: calc(var(--i, 0) * 45ms); }
+.js-reveal .stagger.is-visible > * { opacity: 1; transform: none; }
+
+/* Hero entrance on load: tiles rise in sequence (set --i per tile) */
+@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .7s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 90ms); }
+
+/* Cursor spotlight on tiles (v-spotlight) */
+.spotlight::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+  opacity: 0; transition: opacity .3s ease;
+}
+.spotlight:hover::before { opacity: 1; }
+.spotlight > * { position: relative; z-index: 1; }
+
+/* Arrow nudge inside buttons/links */
+.nudge { transition: transform .2s var(--ease-out-expo); }
+a:hover .nudge, button:hover .nudge { transform: translateX(3px); }
+a:hover .nudge-up, button:hover .nudge-up { transform: translate(2px, -2px); }
+a:hover .nudge-down, button:hover .nudge-down { transform: translateY(2px); }
+.nudge-up, .nudge-down { transition: transform .2s var(--ease-out-expo); }
+
+/* Terminal caret */
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+  .caret { animation: none; }
+  .rise { animation: none; }
+  .js-reveal .stagger > * { opacity: 1; transform: none; }
+  .spotlight::before { display: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

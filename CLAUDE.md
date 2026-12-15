@@ -19,9 +19,9 @@ If `npm run dev` fails with `Cannot find module @rollup/rollup-linux-x64-gnu`, d
 
 This is a single-page personal portfolio site built with Vue 3 (`<script setup>`, plain JavaScript) and Vite. It has no router, no state management and no backend.
 
-- **Content lives in `src/data/`.** `portfolio.js` holds the profile, experience, services, process steps, skill groups and projects. `socials.js` holds the social links and their SVG icon paths. To change what the site says, edit these files, not the components.
-- `src/App.vue` stacks the page sections in order: `NavBar`, then Hero → Experience → Services → Skills → Portfolio → Contact inside `<main>`, then the footer. Each section has an `id` (`experience`, `services`, `skills`, `work`, `contact`) that the nav links jump to.
-- `SectionHeading.vue` is the shared section heading (small label, title, subtitle).
+- **Content lives in `src/data/`.** `portfolio.js` holds the profile, strengths, agent session, process steps, experience, skills (`skillGroups`), case studies and projects. `socials.js` holds the social links and their SVG icon paths. To change what the site says, edit these files, not the components.
+- `src/App.vue` stacks the page sections in order: `NavBar`, then Hero → Experience → Strengths → Skills → Portfolio → Contact inside `<main>`, then the footer. Each section has an `id` (`experience`, `strengths`, `skills`, `work`, `contact`) that the nav links jump to.
+- `SectionHeading.vue` is the shared section heading (`index` number, label, title, subtitle).
 - `main.js` registers a global `v-reveal` directive that fades elements in on scroll using an IntersectionObserver. Pass a number to delay the animation in milliseconds, e.g. `v-reveal="100"`.
 - The `@` import alias points to `src/` (set in `vite.config.js`).
 
@@ -30,7 +30,9 @@ This is a single-page personal portfolio site built with Vue 3 (`<script setup>`
 - Styling uses Tailwind CSS v4 through the `@tailwindcss/vite` plugin. There is no `tailwind.config.js`.
 - **Theming (light/dark):** color values are CSS variables in `src/assets/main.css`. The dark theme is the default in `:root`; `html.light` overrides it. They are exposed to Tailwind through `@theme inline` as `bg`, `surface`, `fg`, `body`, `muted`, `subtle`, `accent`, `accent-2` and `on-accent`. Always use these, e.g. `text-fg`, `border-fg/10`, `bg-accent text-on-accent`, never raw `zinc-*`, `white` or `black`, or the light theme breaks.
 - Theme switching: an inline script in `index.html` sets the `light` class before the first paint (from the saved choice or the system setting), and `src/composables/theme.js` handles the menu toggle and saves the choice in `localStorage`.
-- Custom classes in `main.css`: `.card`, `.text-gradient`, `.bg-grid`, `.reveal`.
+- Custom classes in `main.css`: `.tile`/`.tile-hover` (bento tiles), `.label`, `.btn-primary`, `.btn-ghost`, `.text-gradient`, `.bg-grid`, `.reveal`. Fonts: Inter (`font-sans`/`font-display`) and JetBrains Mono (`font-mono`).
+- **Design rules live in `design-system/MASTER.md`** (bento layout, tokens, 44px targets, SVG icons only, reduced motion). Read it before changing the UI.
+- The hero's animated terminal is `AgentTerminal.vue`; its lines are `agentSession` in `src/data/portfolio.js`.
 
 ## SEO & sharing
 

@@ -1,6 +1,6 @@
 <script setup>
 import SectionHeading from '@/components/SectionHeading.vue'
-import { services, process } from '@/data/portfolio'
+import { strengths, process } from '@/data/portfolio'
 
 // Heroicons-style outline paths
 const icons = {
@@ -17,27 +17,37 @@ const icons = {
 </script>
 
 <template>
-  <section id="services" class="py-24">
+  <section id="strengths" class="py-16 sm:py-24">
     <div class="mx-auto max-w-6xl px-6">
-      <SectionHeading eyebrow="What I do" title="Services" subtitle="Hands-on engineering, technical leadership and delivery, with AI-assisted workflows built in." />
+      <SectionHeading index="02" eyebrow="Strengths" title="What I bring to a team" subtitle="Hands-on engineering, technical leadership and reliable delivery, with AI-assisted workflows built in." />
 
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <article v-for="(s, i) in services" :key="s.name" v-reveal="i * 60" class="card group p-7">
-          <div class="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-accent/10 text-accent transition group-hover:bg-accent group-hover:text-on-accent">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path :d="icons[s.icon]" /></svg>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <article
+          v-for="(s, i) in strengths"
+          :key="s.name"
+          v-reveal="i * 60"
+          v-spotlight
+          class="tile tile-hover group flex flex-col p-7"
+          :class="[i === 0 && 'sm:col-span-2 lg:row-span-2 lg:p-10', i === strengths.length - 1 && 'sm:col-span-2 lg:col-span-1']"
+        >
+          <div
+            class="mb-6 grid place-items-center rounded-2xl bg-accent/10 text-accent transition duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-on-accent"
+            :class="i === 0 ? 'h-16 w-16' : 'h-12 w-12'"
+          >
+            <svg :class="i === 0 ? 'h-8 w-8' : 'h-6 w-6'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path :d="icons[s.icon]" /></svg>
           </div>
-          <h3 class="font-display text-lg font-semibold text-fg">{{ s.name }}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{{ s.desc }}</p>
+          <h3 class="font-display font-semibold tracking-tight text-fg" :class="i === 0 ? 'text-2xl sm:text-3xl' : 'text-lg'">{{ s.name }}</h3>
+          <p class="mt-2 leading-relaxed text-muted" :class="i === 0 ? 'max-w-md text-base sm:text-lg' : 'text-sm'">{{ s.desc }}</p>
+
+          <!-- Featured tile: how I work -->
+          <ol v-if="i === 0" v-reveal.stagger class="mt-auto grid grid-cols-2 gap-3 pt-10 sm:grid-cols-4">
+            <li v-for="(step, n) in process" :key="step" class="rounded-2xl border border-fg/10 bg-bg/40 p-4">
+              <span class="font-mono text-xs text-accent">0{{ n + 1 }}</span>
+              <p class="mt-1 text-sm font-semibold text-fg">{{ step }}</p>
+            </li>
+          </ol>
         </article>
       </div>
-
-      <ol v-reveal class="mt-16 grid gap-4 sm:grid-cols-4">
-        <li v-for="(step, i) in process" :key="step" class="relative rounded-2xl border border-fg/10 p-5">
-          <span class="font-display text-sm text-accent">0{{ i + 1 }}</span>
-          <p class="mt-1 font-display font-semibold text-fg">{{ step }}</p>
-          <span v-if="i < process.length - 1" class="absolute top-1/2 -right-3 hidden h-px w-6 bg-fg/20 sm:block"></span>
-        </li>
-      </ol>
     </div>
   </section>
 </template>
