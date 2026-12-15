@@ -4,7 +4,7 @@ import myCV from '@/assets/cv/M IRFANUL KALAM CHOWDHURY.pdf'
 export const profile = {
   name: 'M Irfanul Kalam Chowdhury',
   short: 'Irfan Sifat',
-  role: 'Tech Lead & Project Manager',
+  role: 'Tech Lead',
   company: 'Planet Education Networks',
   location: 'Bangladesh',
   email: 'msifat5@gmail.com',
