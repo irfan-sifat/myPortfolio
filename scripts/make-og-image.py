@@ -2,7 +2,7 @@
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1200, 630
-BG, ACCENT, ACCENT2 = (9, 9, 11), (45, 212, 191), (129, 140, 248)
+BG, ACCENT, ACCENT2 = (11, 17, 32), (34, 197, 94), (56, 189, 248)
 FONT = '/usr/share/fonts/dejavu/DejaVuSans{}.ttf'
 
 img = Image.new('RGB', (W, H), BG)
@@ -32,7 +32,7 @@ img.paste(photo, (W - photo.width - 30, H - ph), photo)
 f = lambda style, size: ImageFont.truetype(FONT.format(style), size)
 d = ImageDraw.Draw(img, 'RGBA')
 d.rounded_rectangle((70, 150, 70 + 380, 196), radius=23, fill=(255, 255, 255, 14), outline=(255, 255, 255, 40))
-d.ellipse((90, 167, 102, 179), fill=(52, 211, 153))
+d.ellipse((90, 167, 102, 179), fill=ACCENT)
 d.text((116, 160), 'Tech Lead · Agentic AI', font=f('', 22), fill=(212, 212, 216))
 d.text((70, 230), 'Irfan Sifat', font=f('-Bold', 84), fill=(255, 255, 255))
 d.text((72, 340), 'I lead teams that ship,', font=f('-Bold', 40), fill=ACCENT)

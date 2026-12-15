@@ -7,9 +7,11 @@ import SkillSection from '@/components/SkillSection.vue'
 import PortfolioSection from '@/components/portfolioSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
 import SiteFooter from '@/components/footer.vue'
+import DotGrid from '@/components/DotGrid.vue'
 </script>
 
 <template>
+  <DotGrid />
   <NavBar />
   <main>
     <HeroSection />

@@ -1,68 +1,75 @@
 <script setup>
 import SocialMedia from '@/components/socialMedia.vue'
-import { profile, projects } from '@/data/portfolio'
+import AgentTerminal from '@/components/AgentTerminal.vue'
+import CountUp from '@/components/CountUp.vue'
+import { profile, projects, caseStudies, experience } from '@/data/portfolio'
 
+const all = [...caseStudies, ...projects]
+const firstYear = Math.min(...experience.map((e) => parseInt(e.period?.match(/\d{4}/)?.[0] ?? '9999')))
 const stats = [
-  { value: `${projects.length}+`, label: 'Projects shipped' },
-  { value: `${new Set(projects.map((p) => p.client)).size}+`, label: 'Clients served' },
+  { value: `${new Date().getFullYear() - firstYear}+`, label: 'Years building' },
+  { value: `${all.length}+`, label: 'Projects shipped' },
+  { value: `${new Set(all.map((p) => p.client)).size}+`, label: 'Clients' },
 ]
 </script>
 
 <template>
-  <section id="top" class="relative isolate overflow-hidden pt-32 pb-24 sm:pt-40">
-    <div class="bg-grid absolute inset-0 -z-10"></div>
-    <div class="absolute -top-40 left-1/2 -z-10 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]"></div>
+  <!-- No v-reveal here: above-the-fold content shows immediately -->
+  <section id="top" class="relative isolate overflow-x-clip pt-24 pb-16 sm:pt-28">
+    <div class="absolute -top-48 left-1/4 -z-10 h-[420px] w-[680px] rounded-full bg-accent/10 blur-[130px]"></div>
 
-    <div class="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-[1.3fr_1fr]">
-      <div>
-        <p v-reveal class="mb-6 inline-flex items-center gap-2 rounded-full border border-fg/10 bg-fg/5 px-4 py-1.5 text-sm text-body">
-          <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
-          </span>
-          {{ profile.role }} · {{ profile.company }}
-        </p>
-
-        <h1 v-reveal="100" class="font-display text-4xl font-bold leading-[1.1] text-fg sm:text-6xl">
-          Hi, I'm {{ profile.short }}.<br />
-          <span class="text-gradient">I lead teams that ship, with AI in the loop.</span>
-        </h1>
-
-        <p v-reveal="200" class="mt-6 max-w-xl text-lg text-muted">
-          {{ profile.intro }}
-        </p>
-
-        <div v-reveal="300" class="mt-10 flex flex-wrap items-center gap-4">
-          <a href="#work" class="rounded-full bg-accent px-6 py-3 font-semibold text-on-accent shadow-lg shadow-accent/20 transition hover:shadow-accent/40 hover:brightness-110">
-            View my work
-          </a>
-          <a :href="profile.cv" target="_blank" class="rounded-full border border-fg/15 px-6 py-3 font-semibold text-fg transition hover:border-fg/40">
-            Download CV
-          </a>
-        </div>
-
-        <div v-reveal="400" class="mt-12 flex flex-wrap items-center gap-8">
-          <SocialMedia />
-          <div class="flex gap-8">
-            <div v-for="s in stats" :key="s.label">
-              <p class="font-display text-2xl font-bold text-fg">{{ s.value }}</p>
-              <p class="text-xs uppercase tracking-wider text-subtle">{{ s.label }}</p>
-            </div>
-          </div>
+    <div class="mx-auto grid max-w-6xl gap-4 px-6 lg:grid-cols-6">
+      <!-- Photo: first on mobile so the first screen isn't all text -->
+      <div class="tile rise order-first h-72 bg-gradient-to-b from-accent/10 to-transparent sm:h-96 lg:order-none lg:col-span-2 lg:col-start-5 lg:row-span-2 lg:row-start-1 lg:h-auto" style="--i: 1">
+        <img
+          :src="profile.photo"
+          :alt="`Portrait of ${profile.name}`"
+          width="760" height="1020"
+          fetchpriority="high"
+          class="absolute inset-0 h-full w-full object-cover object-[50%_15%] sm:max-lg:object-contain sm:max-lg:object-bottom brightness-105 contrast-105 [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
+        />
+        <div class="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-fg/10 bg-bg/75 px-3 py-1.5 font-mono text-xs text-body backdrop-blur-md">
+          <svg class="h-3.5 w-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+          {{ profile.location }}
         </div>
       </div>
 
-      <div v-reveal="200" class="relative mx-auto w-full max-w-sm">
-        <div class="absolute inset-x-6 top-10 bottom-6 rounded-full bg-gradient-to-br from-accent/35 to-accent-2/35 blur-3xl"></div>
-        <img
-          :src="profile.photo"
-          :alt="profile.name"
-          class="relative w-full brightness-105 contrast-110 saturate-[1.1] drop-shadow-[0_0_24px_rgb(45_212_191/0.35)] [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
-        />
-        <div class="card absolute -bottom-6 -left-6 px-5 py-3 hover:translate-y-0">
-          <p class="text-xs text-subtle">Building with</p>
-          <p class="font-display font-semibold text-fg">Agentic AI · Full-Stack · Cloud</p>
+      <!-- Intro -->
+      <div class="tile rise flex flex-col p-8 sm:p-10 lg:col-span-4 lg:row-start-1" style="--i: 0">
+        <p v-if="profile.openTo" class="mb-7 inline-flex w-fit items-start gap-2 rounded-2xl border border-accent/30 bg-accent/10 px-3.5 py-1.5 text-xs leading-relaxed font-medium text-accent sm:items-center sm:rounded-full">
+          <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent sm:mt-0"></span>
+          {{ profile.openTo }}
+        </p>
+        <p class="font-mono text-[13px] leading-relaxed text-muted sm:text-sm">Hi, I'm {{ profile.short }} · {{ profile.role }} @ {{ profile.company }}</p>
+        <h1 class="mt-3 max-w-2xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-fg sm:text-5xl lg:text-[3.5rem]">
+          {{ profile.headline }}
+        </h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{{ profile.intro }}</p>
+
+        <div class="mt-auto flex flex-wrap items-center gap-3 pt-9 max-sm:grid max-sm:grid-cols-1">
+          <a :href="profile.cv" target="_blank" rel="noopener" class="btn-primary">
+            <svg class="nudge-down h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" /></svg>
+            Download CV
+          </a>
+          <a href="#contact" class="btn-ghost">Get in touch</a>
+          <span class="mx-1 hidden h-6 w-px bg-fg/10 sm:block lg:hidden xl:block" aria-hidden="true"></span>
+          <SocialMedia class="max-sm:mt-2 max-sm:justify-center" />
         </div>
+      </div>
+
+      <!-- Agent terminal -->
+      <div class="tile rise min-h-[250px] bg-bg/80 lg:col-span-3" style="--i: 2">
+        <AgentTerminal />
+      </div>
+
+      <!-- Stats -->
+      <div class="tile rise p-7 lg:col-span-1" style="--i: 3">
+        <dl class="grid h-full grid-cols-3 items-start content-center gap-3 lg:grid-cols-1 lg:gap-6">
+          <div v-for="s in stats" :key="s.label" class="flex flex-col-reverse justify-end">
+            <dt class="mt-1 text-xs leading-snug text-muted">{{ s.label }}</dt>
+            <dd class="font-display text-2xl font-bold tabular-nums tracking-tight text-fg sm:text-3xl"><CountUp :value="s.value" /></dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
